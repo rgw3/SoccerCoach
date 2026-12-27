@@ -571,7 +571,7 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=(
             "Example:\n"
             "  python3 tools/compute_metrics.py "
-            "tools/frames/GoalKick-...-track.csv\n"
+            "tools/frames/SoccerCoach-...-track.csv\n"
         ),
     )
     parser.add_argument("track", type=Path)

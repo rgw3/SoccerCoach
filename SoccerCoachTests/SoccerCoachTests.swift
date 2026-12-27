@@ -1,14 +1,14 @@
 //
-//  GoalKickTests.swift
-//  GoalKickTests
+//  SoccerCoachTests.swift
+//  SoccerCoachTests
 //
 //  Created by Rocket Williams on 8/20/26.
 //
 
 import Testing
-@testable import GoalKick
+@testable import SoccerCoach
 
-struct GoalKickTests {
+struct SoccerCoachTests {
 
     @Test func example() async throws {
         // Write your test here and use APIs like `#expect(...)` to check expected conditions.

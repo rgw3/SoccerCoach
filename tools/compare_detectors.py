@@ -47,7 +47,7 @@ setup (once, from the project root):
   curl -L -o tools/frames/models/yolox_s.onnx https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx
 
 use:
-  ./tools/.venv-compare/bin/python tools/compare_detectors.py mark GoalKick/*.pngraw
+  ./tools/.venv-compare/bin/python tools/compare_detectors.py mark SoccerCoach/*.pngraw
   ./tools/.venv-compare/bin/python tools/compare_detectors.py run
 """
 

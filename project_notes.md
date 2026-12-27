@@ -57,6 +57,7 @@ A commercial app that analyzes soccer video from any source available on the dev
 
 ## Current Status
 
+- The rename to `SoccerCoach` was made in the files on December 26, 2026 under a one-time exception to the chat-only rule. It builds and opens on the iPhone; features have not been retested. It has not been committed.
 - The GitHub repository `rgw3/SoccerCoach` is **public** (checked December 26, 2026), including these notes, the code and the bundled detector. Keeping it public is decided.
 - The direction is a commercial soccer analysis app. The earlier goalkeeper app is no longer the goal; its code and findings are being reused.
 - A measurement feasibility test plan (section 8) and a detector test plan (section 14) are written. Neither has been run.
@@ -241,7 +242,7 @@ Interview 5 to 8 youth and amateur coaches. Ask about past behavior before showi
 - [ ] Get legal review on privacy and consent for minors.
 - [ ] Settle the detector licence (section 13).
 - [ ] Run the detector test (section 14).
-- [ ] Rename the project and the GitHub repository (formerly `rgw3/gk`) from GoalKick to `SoccerCoach`: app name, Xcode project name, repository name and local folder (`soccer_coach`, renamed last with Xcode closed; then rebuild the environments under `tools/`). Decided December 26, 2026; not yet done. Steps 1 (accept the Xcode license, which was blocking `git`), 2 (checkpoint commit and push) and 3 (repository renamed to `rgw3/SoccerCoach`, remote updated) of 7 are complete. Push with GitHub Desktop; `git push` in Terminal failed authentication.
+- [ ] Rename to `SoccerCoach`: GitHub repository, Xcode project, targets, folders, code, text and bundle identifiers (`com.rocket.SoccerCoach`) are renamed. Built and opened on the iPhone on December 26, 2026 (signing needed the Apple ID added to Xcode, then trusted on the phone). Remaining: commit and push, then rename the local folder `soccer_coach` (Xcode closed) and rebuild the environments under `tools/`. The clip metadata keys `com.rocket.GoalKick.ballSize` and `.ballDiameterMillimetres` keep their old spelling so existing clips still read. Clips stored inside the old GoalKick app stay there.
 - [ ] Decide whether the 20 m, 1080p baseline stays, given the ball's size in pixels.
 - [ ] Bring the linked test plan document into line with section 8.
 - [ ] Decide between separate Android and web apps later and a shared framework now (see *Open questions*).
@@ -259,11 +260,11 @@ The code is in this repository. The "verified on device" status comes from the G
 
 | Asset | What it does | Relevant to | Limits |
 | --- | --- | --- | --- |
-| `GoalKick/ReviewView.swift` | Pause, frame step, 1/2, 1/4, 1/8 speeds, restart, scrub, loop, reverse, pinch zoom, yellow drawing | Features 1-4 | Drawings are not saved; one color, no undo |
+| `SoccerCoach/ReviewView.swift` | Pause, frame step, 1/2, 1/4, 1/8 speeds, restart, scrub, loop, reverse, pinch zoom, yellow drawing | Features 1-4 | Drawings are not saved; one color, no undo |
 | Clip import (in `ReviewView.swift`, `ContentView.swift`) | File picker and share-sheet import | Feature 8 | Never tried on a device |
-| `GoalKick/Recorder.swift`, `RecordView.swift` | 1080p/240 and 4K/120 capture, ball size picker | Filming in the app | Camera distance and field of view are not saved with the clip |
-| `GoalKick/yolo11n.mlpackage` | Ball detector, Core ML | Features 5-7 | Licence (section 13). It has a "person" class that was never used for players |
-| `GoalKick/ANEComparison.swift` | Temporary harness; contains working output decoding | Features 5-7 | Needs duplicate suppression (NMS) added |
+| `SoccerCoach/Recorder.swift`, `RecordView.swift` | 1080p/240 and 4K/120 capture, ball size picker | Filming in the app | Camera distance and field of view are not saved with the clip |
+| `SoccerCoach/yolo11n.mlpackage` | Ball detector, Core ML | Features 5-7 | Licence (section 13). It has a "person" class that was never used for players |
+| `SoccerCoach/ANEComparison.swift` | Temporary harness; contains working output decoding | Features 5-7 | Needs duplicate suppression (NMS) added |
 | `tools/extract_frames.py` | Real frame timing, contact sheets, frame extraction | Feasibility test | |
 | `tools/detect_ball.py` | Ball tracking with camera-shake correction | Feature 5 | Mac only |
 | `tools/compute_metrics.py` | 3D reconstruction, speed, launch angle, drag fit | Feature 5 | Has the launch-time defect below |
@@ -412,6 +413,8 @@ Reasons are as stated at the time. Where none was given, the entry says so. Neve
 | Chosen | Passed over or changed | Reason |
 | --- | --- | --- |
 | Name the app, Xcode project, repository and local folder `SoccerCoach` (not yet done) | The GoalKick and `gk` names; "Soccer Coach" as the app name and `soccer_coach` as the repository name | Consistency |
+| One-time exception: Claude made the remaining rename changes | Doing the rest of the rename by hand in Xcode | Requested by me; the chat-only rule still applies afterwards |
+| Bundle identifier `com.rocket.SoccerCoach` | Keeping `com.rocket.GoalKick` so stored clips stay with the app | Chosen with the full rename |
 | Keep the GitHub repository public | Making it private | None given. Its visibility had been recorded as private; it was found to be public |
 | Commercial soccer analysis app for youth and amateur coaches | Goalkeeper goal-kick measurement app (GoalKick) as the goal | None given |
 | iPhone and iPad first, then Android and web | iPhone and iPad only | It has to run on those platforms eventually |
@@ -422,7 +425,7 @@ Reasons are as stated at the time. Where none was given, the entry says so. Neve
 | Test plan gains a low-light condition (110 trials) | 10 conditions, 100 trials | Motion blur stopped detection in GoalKick tests |
 | 20 m, 1080p baseline kept for now | Changing it | Not yet decided |
 | One question per prompt, with pausing for discussion | Several questions in one prompt | Taken from the sample notes supplied for this restructure |
-| Code shown in chat only, with one-time exceptions | Editing Swift files under `GoalKick/` directly (the GoalKick rule) | None given; taken from the sample notes' rule |
+| Code shown in chat only, with one-time exceptions | Editing Swift files under `SoccerCoach/` directly (the GoalKick rule) | None given; taken from the sample notes' rule |
 | Keep current state and decision history | Current state only, with reversed decisions removed | So the file has the same purpose as the sample and records everything |
 | Carry GoalKick's technical record into Appendix A | Leaving it only in `project_notes_old.md` | This file should be the source of truth |
 
@@ -456,6 +459,7 @@ Copied from the August 2026 GoalKick notes so that nothing is lost. It is **hist
 
 Known changes since it was written:
 
+- The app, project, folders and bundle identifier are now `SoccerCoach`; paths below that start `GoalKick/` are now under `SoccerCoach/`.
 - The project goal is no longer a goalkeeper app.
 - The repository is at `/Users/rocket/Github/soccer_coach`, not `/Users/rocket/Github/gk`. On GitHub it is `rgw3/SoccerCoach`, and on December 26, 2026 it was **public**, not private as recorded below.
 - The test clips were not found at `~/Desktop/clips/`, so commands that need them will not run.

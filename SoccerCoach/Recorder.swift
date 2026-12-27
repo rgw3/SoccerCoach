@@ -1,6 +1,6 @@
 //
 //  Recorder.swift
-//  GoalKick
+//  SoccerCoach
 //
 //  High frame rate capture: format selection, recording, and file verification.
 //  Clips are written to the app's own storage. Nothing is written to Photos.
@@ -244,7 +244,7 @@ enum ClipStore {
         formatter.dateFormat = "yyyy-MM-dd-HHmmss"
         let stamp = formatter.string(from: Date())
         return directory
-            .appendingPathComponent("GoalKick-\(stamp)-\(config.fileToken)-\(ballSize.fileToken)")
+            .appendingPathComponent("SoccerCoach-\(stamp)-\(config.fileToken)-\(ballSize.fileToken)")
             .appendingPathExtension("mov")
     }
 
@@ -346,7 +346,7 @@ final class Recorder: NSObject, ObservableObject, @unchecked Sendable {
     nonisolated(unsafe) private var rotationObservation: NSKeyValueObservation?
     nonisolated(unsafe) private weak var previewLayer: AVCaptureVideoPreviewLayer?
 
-    nonisolated private let sessionQueue = DispatchQueue(label: "com.rocket.GoalKick.session")
+    nonisolated private let sessionQueue = DispatchQueue(label: "com.rocket.SoccerCoach.session")
 
     // Main actor state, for the UI only.
     @Published var config: CaptureConfig = .highSpeed1080p
@@ -364,7 +364,7 @@ final class Recorder: NSObject, ObservableObject, @unchecked Sendable {
     nonisolated func start() {
         AVCaptureDevice.requestAccess(for: .video) { granted in
             guard granted else {
-                self.set(status: "Camera access denied. Enable it in Settings → GoalKick.")
+                self.set(status: "Camera access denied. Enable it in Settings → SoccerCoach.")
                 return
             }
             self.sessionQueue.async {

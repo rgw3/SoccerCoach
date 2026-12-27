@@ -1,6 +1,6 @@
 //
 //  RecordView.swift
-//  GoalKick
+//  SoccerCoach
 //
 //  The capture screen: live preview, configuration picker, record button.
 //

@@ -1,6 +1,6 @@
 //
 //  ANEComparison.swift
-//  GoalKick
+//  SoccerCoach
 //
 //  TEMPORARY HARNESS — punch list item 1.1. Delete this file, and the three
 //  lines it adds to ContentView.swift, once the question below is answered.
@@ -285,7 +285,7 @@ enum ANEComparison {
     static func run() -> String {
 
         var lines: [String] = []
-        lines.append("GoalKick — punch list 1.1, Neural Engine box comparison")
+        lines.append("SoccerCoach — punch list 1.1, Neural Engine box comparison")
         lines.append(stamp())
         lines.append(deviceDescription())
         lines.append("")
@@ -408,7 +408,7 @@ enum ANEComparison {
                                         withExtension: "mlmodelc") else {
             throw HarnessError.message(
                 "yolo11n.mlmodelc not in the bundle. Is yolo11n.mlpackage "
-                + "inside GoalKick/ ?")
+                + "inside SoccerCoach/ ?")
         }
         let configuration = MLModelConfiguration()
         configuration.computeUnits = units
@@ -422,7 +422,7 @@ enum ANEComparison {
         guard !urls.isEmpty else {
             throw HarnessError.message(
                 "No .pngraw crops in the bundle. Run tools/export_coreml.py "
-                + "dump, then copy the crops into GoalKick/.")
+                + "dump, then copy the crops into SoccerCoach/.")
         }
         return urls.sorted { $0.lastPathComponent < $1.lastPathComponent }
     }
@@ -561,7 +561,7 @@ struct ANEComparisonView: View {
                         if let savedTo {
                             Text("Saved to \(savedTo.lastPathComponent) — "
                                  + "visible in Files under On My iPhone → "
-                                 + "GoalKick.")
+                                 + "SoccerCoach.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                             ShareLink(item: savedTo) {

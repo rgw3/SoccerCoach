@@ -1,13 +1,13 @@
 //
-//  GoalKickUITests.swift
-//  GoalKickUITests
+//  SoccerCoachUITests.swift
+//  SoccerCoachUITests
 //
 //  Created by Rocket Williams on 8/20/26.
 //
 
 import XCTest
 
-final class GoalKickUITests: XCTestCase {
+final class SoccerCoachUITests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.

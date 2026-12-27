@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Look at GoalKick footage before writing any tracking code.
+"""Look at SoccerCoach footage before writing any tracking code.
 
 This is deliberately not a tracker. Its job is to answer the questions that
 decide how tracking should work, none of which can be answered by guessing:
@@ -48,7 +48,7 @@ import numpy as np
 def open_clip(path: Path, auto_rotate: bool):
     """Open a clip, optionally defeating OpenCV's automatic rotation.
 
-    Clips recorded by GoalKick carry a preferredTransform describing how the
+    Clips recorded by SoccerCoach carry a preferredTransform describing how the
     phone was held. OpenCV honours it by default and hands back upright
     frames. That is usually what you want to look at, but it means the pixel
     coordinates you see are not the ones stored in the file -- and the app's
@@ -298,7 +298,7 @@ def run_extract(args) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Inspect GoalKick footage before writing tracking code.",
+        description="Inspect SoccerCoach footage before writing tracking code.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "Typical first session:\n"

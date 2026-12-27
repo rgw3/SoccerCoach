@@ -17,7 +17,7 @@
 #
 # This is all deliberately separate from the app, which has no third-party
 # dependencies and is not affected by anything here. These files live outside
-# GoalKick/ so Xcode's synchronized folders do not sweep them into the target.
+# SoccerCoach/ so Xcode's synchronized folders do not sweep them into the target.
 
 opencv-python>=4.10
 numpy>=1.26

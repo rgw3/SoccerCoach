@@ -1,13 +1,13 @@
 //
-//  GoalKickUITestsLaunchTests.swift
-//  GoalKickUITests
+//  SoccerCoachUITestsLaunchTests.swift
+//  SoccerCoachUITests
 //
 //  Created by Rocket Williams on 8/20/26.
 //
 
 import XCTest
 
-final class GoalKickUITestsLaunchTests: XCTestCase {
+final class SoccerCoachUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true

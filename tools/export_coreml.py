@@ -76,7 +76,7 @@ DEFAULT_MODEL = "yolo11n.pt"
 CROP = 640
 
 # The Core ML export lives inside the app target, not at the repo root, and
-# there is deliberately only one copy of it. GoalKick/ is a synchronized
+# there is deliberately only one copy of it. SoccerCoach/ is a synchronized
 # folder, so anything in it joins the app automatically and Xcode compiles
 # this into yolo11n.mlmodelc at build time -- which means the app will not
 # build without it. Keeping a second copy at the root would have been ~10 MB
@@ -85,7 +85,7 @@ CROP = 640
 #
 # Consequence for `export`: ultralytics writes its output next to the .pt
 # weights, so a fresh export lands at the repo root and has to be moved here.
-DEFAULT_COREML = "GoalKick/yolo11n.mlpackage"
+DEFAULT_COREML = "SoccerCoach/yolo11n.mlpackage"
 
 
 def biggest_ball(model, image, imgsz):

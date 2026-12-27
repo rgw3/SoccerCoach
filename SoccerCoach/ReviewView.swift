@@ -1,6 +1,6 @@
 //
 //  ReviewView.swift
-//  GoalKick
+//  SoccerCoach
 //
 //  The coach-facing review screen: pause, slow playback, frame stepping.
 //

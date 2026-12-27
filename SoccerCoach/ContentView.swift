@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  GoalKick
+//  SoccerCoach
 //
 //  Tab bar container, and the landing point for clips sent to the app from
 //  outside it.
@@ -42,7 +42,7 @@ struct ContentView: View {
                 }
                 .tag(Tab.ane)
         }
-        // Fires when a clip is AirDropped to GoalKick, or opened into it from
+        // Fires when a clip is AirDropped to SoccerCoach, or opened into it from
         // the Files app. Without the CFBundleDocumentTypes declaration in
         // Info.plist the app is never offered as a destination and this never
         // runs at all.

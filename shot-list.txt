@@ -230,7 +230,7 @@ GETTING THE CLIPS OFF THE PHONE
 
 Use the cable. It is the only route that behaves predictably:
 
-  Finder -> iPhone under Locations -> Files tab -> GoalKick -> Clips
+  Finder -> iPhone under Locations -> Files tab -> SoccerCoach -> Clips
   -> drag the .mov files out.
 
 DO NOT rely on AirDrop for this. iOS decides for itself where an
