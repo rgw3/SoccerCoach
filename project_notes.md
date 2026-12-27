@@ -1,4 +1,6 @@
-# Goalkeeper Training App
+# Project Notes: Soccer Analysis App
+
+**Last updated:** December 26, 2026
 
 ## Purpose of the project_notes.md file
 
@@ -6,68 +8,462 @@ This project_notes.md file serves as the single source of truth for this project
 
 This document should be kept up to date at all times so that a new conversation can be started with any LLM and have the complete background for the project, the current state, and next steps. It should include final decisions that have been made as well as open questions.
 
-It records **current state only**. Decisions that were later reversed are removed rather than preserved as history; what survives is the decision now in force and the reasoning that still applies.
+It records the **current state and how we got there**. The sections above *Decision History* state only what is in force now. *Decision History* keeps what was changed, abandoned or passed over, and why, as source material for learning and paper writing. Knowing why we did not do something is as important as knowing what we chose. *Appendix A* holds the full technical record of the earlier goalkeeper app (GoalKick). Where the appendix differs from the sections above, the sections above govern.
 
-## LLM Start Here
+## LLM Instructions
 
 - If you are an LLM, then this document should provide you with all previous decisions that have been made and also give you all necessary background information.
 - Your function is to provide technical guidance.
 - If anything we are working on violates United States laws or laws that are applicable in the State of Texas, please bring them to my attention. We will not violate any laws that apply in those jurisdictions.
 - You will only do the things asked of you, you will not exceed them or fail to do them.
 - Do any requests one step at a time and wait for confirmation before moving on.
-- **When you need me to choose between options, present them as a clickable multiple-choice prompt rather than as a question in prose.** In Claude Code this is the `AskUserQuestion` tool. Seeing the options laid out side by side with what each one means is what makes the decision legible — a paragraph asking me to "confirm X and Y" often does not make clear what I am actually being asked or what turns on it. State a recommendation in the option label where you have one.
-  - **This applies every single time, without exception.** It is not reserved for large or architectural decisions.
-  - **It explicitly includes permission requests** — asking to edit `project_notes.md`, asking to change project configuration, asking whether to proceed to the next step. Those are choices and they go in the tool, not in prose.
-  - **It applies even when the answer seems obviously yes,** and even when you are asking about two or three things at once. Multiple pending questions means multiple questions in the prompt, not a numbered list in the message body.
-  - **Never end a message with a prose question asking me to approve, confirm, or choose.** If you find yourself writing "Would you like me to..." or "Two things I'd like your permission for," stop and use the tool instead.
-- When asked to write any code (e.g. markdown, swift, html, python, java, etc.) write whatever fully in that language. Do not write part of it and expect the user to convert any part.
 - Do not offer additional steps without being asked.
+- **When you need me to choose between options, present them as a clickable multiple-choice prompt rather than as a question in prose.** In Claude Code this is the `AskUserQuestion` tool. Seeing the options laid out side by side with what each one means is what makes the decision legible. State a recommendation in the option label where you have one.
+  - **This applies every single time, without exception.** It is not reserved for large or architectural decisions.
+  - **It explicitly includes permission requests**: asking to edit `project_notes.md`, to change project configuration, or whether to proceed to the next step. The one exception for `project_notes.md` is the carve-out under *Code Delivery Rule*.
+  - **It applies even when the answer seems obviously yes.** When several questions are pending, ask them one at a time: one question per call, and wait for my answer before asking the next. Never list them in the message body.
+  - **Never end a message with a prose question asking me to approve, confirm, or choose.**
+  - **Pausing multiple-choice questions.** If I choose "Other" because I want to discuss something, do not ask the next question. Work through it with me. Once I am satisfied, resume where we left off.
+- When asked to write any code (e.g. markdown, swift, html, python, java, etc.) write it fully in that language. Do not write part of it and expect me to convert any part. No placeholders.
 - Never execute code. I will always execute code myself.
-- **Keep this document current as we go.** Whenever anything is accomplished — a decision made or reversed, code written, a measurement taken, a punch list item finished, an assumption disproven — update `project_notes.md` at that point, not at the end of the session. Record what changed and why, and remove what it superseded rather than leaving both. The reason is cost: batched updates are where the file and the work drift apart, and reconciling them afterwards takes longer than writing them down at the time and is less accurate, because the reasoning has been forgotten by then. See the permission carve-out under *Code Delivery Rule*, which is what makes this possible without asking every time.
-  - **Updating the section you are writing in is not enough.** This file states the same fact in several places on purpose — a finding, the status table that summarises it, the file table that lists the code, the risk it retires, the next step that assumed it. A result recorded in one place and left stale in five is worse than not recording it, because the file now contradicts itself and the reader cannot tell which entry is current.
-  - **So every time something is recorded, search the file for what else asserted it** — the claim, the file or command it names, the assumption it rests on — and bring those into line in the same pass. Do this as part of the update, not as a review afterwards and never at the end of a session. Half an hour of work has already been enough for a fact written here to go stale elsewhere in this same file.
-  - **The most dangerous staleness is a discharged caveat.** A warning that some result is unproven, left in place after it has been proven, does not merely misinform — it suppresses work that is now safe to do. Hunt those specifically.
-- **`README.md` is frozen. Do not edit it.** Until I say otherwise, make no changes to `README.md` for any reason — not corrections, not new findings, not bringing it into line with this file. It will get one clean rewrite once the project is finished. Piecemeal updates are what caused the trouble: the two documents drift, they disagree in ways that are not obvious, and a reader cannot tell which one is behind. `project_notes.md` is authoritative in the meantime. Where the README is known to be wrong or behind, add it to *Where README.md disagrees with this file* — that catalogue is what the eventual rewrite will be built from, so it should keep growing while the README itself stays untouched.
+- **Keep this document current as we go.** Whenever anything is accomplished (a decision made or reversed, code written, a measurement taken, a punch list item finished, an assumption disproven), update `project_notes.md` at that point, not at the end of the session. Record what changed and why. Move what it superseded out of the current-state sections and into *Decision History*, so the two are never mixed. Batched updates are where the file and the work drift apart, and reconciling them later takes longer and is less accurate.
+  - **Updating the section you are writing in is not enough.** This file states the same fact in several places. Every time something is recorded, search the file for what else asserted it and bring those into line in the same pass.
+  - **The most dangerous staleness is a discharged caveat.** A warning left in place after the result has been proven suppresses work that is now safe to do. Hunt those specifically.
+  - **Keep the history.** For every decision made, changed, abandoned or passed over, add an entry to *Decision History* with the date, what was chosen, what was not, and why. If no reason was given, say so; never invent one. Never delete history; if a passed-over option is later adopted, add a new entry.
+  - **When I ask you to update this file do so completely.** Do not substitute your judgement for mine about whether it should be fully updated.
 
-### My Experience Level — calibrate your instructions to this
+### My experience level: calibrate your instructions to this
 
-I am an experienced developer, but my background is **Python**. **I have never written Swift and I have never built an iOS app.** Assume no prior knowledge of Swift syntax, Xcode, Apple's frameworks, or iOS platform conventions.
-
-What this means for how you should write to me:
+I am an experienced developer with a **Python** background. **I have never written Swift and I have never built an iOS app.** Assume no prior knowledge of Swift syntax, Xcode, Apple's frameworks, or iOS platform conventions.
 
 - **Be very detailed.** Do not skip steps and do not assume I know where something lives.
-- **Xcode is a GUI and I do not know my way around it.** Give click-by-click navigation — which menu, which sidebar, which tab, which keyboard shortcut. Never say "set that in Build Settings" without telling me how to get to Build Settings.
-- **Explain Swift idioms the first time they appear** in code you give me — optionals and unwrapping, `guard`, value vs. reference types, protocols, closures, property wrappers, `async`/`await`, error handling. A Python developer will not guess these.
-- **Explain Apple framework concepts and why they exist**, not just which API to call. The mental model matters more than the method name.
-- **Do not explain general programming.** I know data structures, concurrency concepts, version control, debugging, and how to read a stack trace. The gap is Swift, Xcode, and Apple's platform — not programming itself. Explaining what a for-loop does wastes both our time.
-- **When something fails, tell me how to find the actual error message**, not just the fix you assume applies. I do not yet know where Xcode hides its errors.
+- **Give click-by-click Xcode navigation:** which menu, sidebar, tab and keyboard shortcut.
+- **Explain Swift idioms the first time they appear:** optionals and unwrapping, `guard`, value vs. reference types, protocols, closures, property wrappers, `async`/`await`, error handling.
+- **Explain Apple framework concepts and why they exist,** not just which API to call.
+- **Do not explain general programming.** I know data structures, concurrency concepts, version control, debugging and how to read a stack trace.
+- **When something fails, tell me how to find the actual error message.**
 
-### Code Delivery Rule — read this before writing any code
+## Code Delivery Rule
 
-The rule differs by file type.
-
-**Swift source files inside the Xcode project: edit them directly.** You do not need to ask each time. Write the change, then explain in chat what you changed and why. This applies to `.swift` files under `GoalKick/`. Rationale: source files grow long, and most changes touch a few lines in the middle of an existing file. Reprinting whole files into chat for me to re-paste is slow and is where copy-paste errors come from. Git history and undo are the backstop.
-
-**`project_notes.md`: never edit without my explicit permission, given in chat, for that specific edit — with one standing exception, below.**
-
-**The standing exception: recording what has actually happened.** Granted 2026-08-24, to make *Keep this document current as we go* workable without a confirmation after every action. You may update this file **without asking** when you are recording a thing that has already occurred — a decision I made, code that was written, a measurement that was taken, a punch list item finished, an assumption disproven. Say in chat what you recorded and where.
-
-**The exception is narrow and everything else still needs permission.** Rewriting reasoning, changing scope, restructuring a section, reordering the punch list, removing a decision, or adding a new position I have not taken are **not** covered, whatever prompted them. The test is whether you are transcribing something settled or authoring something new: transcription is covered, authorship is not. When in doubt, it is not covered — ask.
-
-- **Explicit permission means I say so directly** — for example, "update Current State," "add that to the file." Nothing else counts.
-- **Asking for permission is not receiving it.** Do not ask and then proceed. Do not treat silence, a follow-up question, or a general approval of an approach as consent.
-- **These are NOT permission:** me asking "what is the next step?", me describing a problem, me approving a design or an approach, me saying a plan sounds good, or me having granted permission for an earlier, different edit. Permission is per-edit and does not carry forward.
-- If you believe an edit to this file is genuinely necessary, state why and stop. Wait for me to say yes.
-
-**Any other file — new files of any kind, project configuration, build settings: ask first.** Creating files is not covered by the Swift editing permission above.
-
-**Whatever the destination, deliver code complete and in full.** Never partial, never with placeholders for me to fill in.
+- **Show code in chat only.** Do not create or change code files. I will save the code and execute it myself.
+- **One-time exception.** If I specifically grant you permission, you may make the changes for that one time and that one time only. Never assume you have permission going forward, even on the same code.
+- **Permission carve-out for `project_notes.md`.** You do not need to ask before recording progress here: decisions, code written, measurements, punch list items, assumptions disproven, and current status. Tell me what you changed. Ask first before changing *LLM Instructions*, *Project Goal* or this rule.
+- **`README.md` is frozen.** Do not edit it until I say otherwise. It describes the GoalKick app and will get one rewrite when the project is finished.
+- **Deliver code complete and in full.**
 
 ## Project Goal
 
+A commercial app that analyzes soccer video from any source available on the device, whether filmed on the device or downloaded to it.
+
+## Current Status
+
+- The direction is a commercial soccer analysis app. The earlier goalkeeper app is no longer the goal; its code and findings are being reused.
+- A measurement feasibility test plan (section 8) and a detector test plan (section 14) are written. Neither has been run.
+- Much of the MVP playback exists in the GoalKick code (section 11).
+- `tools/compare_detectors.py` is written and has not been executed.
+- No coach interviews, competitor analysis, requirements document or legal review yet.
+- Nothing from December 26, 2026 is committed to git.
+
+## 2. Decisions
+
+| Topic | Decision |
+| --- | --- |
+| Primary user | Youth or amateur coach |
+| Platform (first version) | iPhone and iPad |
+| Later platforms | Android and web (must be supported eventually) |
+| Project type | Commercial product |
+| Source code | Open sourcing is acceptable if it gets the best tool |
+| Business model | The app is free to coaches, players, parents and others. Paid coaches critiquing shared video is a paid service. |
+| Accuracy target | ±3% |
+| Accuracy approach | Two tiers: Measured and Estimated |
+| Next deliverable | Measurement feasibility test plan |
+
+## 3. Requested Features
+
+1. Pause video.
+2. Draw on the screen (telestrator).
+3. Set playback speed: frame by frame, 1/8, 1/4, 1/2.
+4. Set a playback loop.
+5. Measure ball speed.
+6. Box a player (OpenCV or YOLO style) and measure the distance to the ball or another player.
+7. Measure the speed of a boxed player.
+8. Work with any video source.
+9. Create clips with commentary, telestrations and notes, so coaches can give feedback to players and other coaches. To be discussed in detail later.
+
+**Original constraint:** the only exact measurement assumed to be known is the ball size.
+
+## 4. Technical Findings and Risks
+
+These are engineering estimates to be confirmed by testing.
+
+### Ball as a scale reference
+
+- In a wide 1080p shot covering about 50 m, a size 5 ball is about 8 pixels across. A 1-pixel error is about 12%.
+- That is the error of a single measurement. Random sizing error averages down when a trend is fitted across many frames; a consistent bias does not (section 12).
+- To reach ±3% with a 1-pixel sizing error, the ball must be about 33 pixels wide. That means a view about 13 m across in 1080p, or 26 m in 4K.
+- A size 5 ball may be 68 to 70 cm in circumference, so assuming the midpoint allows about ±1.5% error.
+- Youth teams may use smaller balls (size 3 or 4), so the app needs to know which size is in the video.
+- The ball gives scale only at its own distance from the camera.
+
+### Other references
+
+On full-size pitches these dimensions are fixed. Youth pitches often differ.
+
+| Reference | Size |
+| --- | --- |
+| Goal | 7.32 m x 2.44 m |
+| Penalty area depth | 16.5 m |
+| Center circle radius | 9.15 m |
+
+### Timing and video quality
+
+- If the start and end can be off by 1 frame in total, ±3% needs at least 33 frames between them. That is over a second at 30 fps, giving average speed rather than shot speed.
+- Frame rate, motion blur, re-encoding, slow motion, and camera pan or zoom all affect results.
+- One camera cannot reliably judge depth, so lofted balls are harder to measure than ground balls.
+
+### Scope boundaries
+
+- "Any video" means any supported video file on the device. Protected streaming content is out of scope.
+- ±3% cannot be promised for arbitrary video.
+- Footage of minors makes privacy and consent a launch requirement, with legal review.
+
+## 5. Result Tiers
+
+- **Measured:** footage meets capture rules and results target ±3%.
+- **Estimated:** all other footage, with results shown with an error range.
+
+## 6. Order of Work
+
+1. Define the user and the job to be done.
+2. Test measurement feasibility.
+3. Set MVP scope and success criteria, such as speed error and time from import to first insight.
+4. Write requirements, then design and build.
+
+## 7. Draft Phasing
+
+| Phase | Features | Risk |
+| --- | --- | --- |
+| MVP | Import, pause, frame step, playback speeds, loop, drawing (1-4, 8) | Low |
+| Beta | Ball speed with user-assisted calibration and an error range (5) | High |
+| Later | Player boxing, distance, player speed (6, 7) | High |
+| Later | Clips with commentary and sharing (9) | Medium |
+
+If the accuracy test fails, the product is still a film review tool. It would face established competitors, so clips and feedback (9) may need to move earlier.
+
+## 8. Feasibility Test Plan
+
+### Questions to answer
+
+1. Can any practical capture setup reach ±3%?
+2. Which capture rules are required to reach it?
+3. Is the ball alone a sufficient scale reference, or are pitch markings needed?
+
+### Method
+
+- Prototype in Python with OpenCV (installed with pip), starting from the existing scripts in `tools/` (section 11).
+- Mark the ball, players and reference points manually, to separate measurement error from detection and tracking error. Detection and tracking need a later test.
+
+### Ground truth
+
+- Distances: surveyor's tape between marked cones.
+- Speeds: timing gates over a measured course, with ground kicks through the gates.
+- Lofted kicks: taped launch-to-landing distance, timed with a second side-on high frame rate camera. Average horizontal speed only.
+- Ground truth error of about ±1% or better. Check the gate specification against the shortest run time.
+- Player speed: runner through the timing gates.
+- Player distance: players standing on taped positions.
+
+### Scale methods (applied to the same footage)
+
+- **Ball only:** pixel diameter of a ball of known size.
+- **Pitch markings:** ground-plane transform from four or more points of known position. Applies to points on the ground only.
+
+Measure the actual pitch dimensions and ball circumference. Use real frame timestamps from each file instead of the nominal frame rate.
+
+### Test matrix
+
+Baseline: tripod-mounted iPhone, 1080p at 240 fps, 20 m from the path, side-on, ground ball, bright direct daylight. Change one factor at a time, 10 trials per condition, 110 ball speed trials in total. Record the light conditions and exposure time for every trial.
+
+At the 20 m baseline a size 5 ball is about 14 px at 1080p, and about 9 px at 30 m. Manual marking still works there, but a 1 px error is about 7% at 14 px. The existing automatic detector found a ball at 20 px and not at 15 px, so footage from these distances cannot be assumed usable for the later detection test.
+
+| Condition | Change from baseline | What it tests |
+| --- | --- | --- |
+| 1 | None | Best practical case |
+| 2 | 120 fps | Timing precision |
+| 3 | 60 fps | Timing precision |
+| 4 | 30 fps | Typical downloaded video |
+| 5 | 4K at 60 fps (compare with 3) | Resolution |
+| 6 | 10 m away | Ball size in pixels |
+| 7 | 30 m away | Ball size in pixels |
+| 8 | 45 degree angle | Perspective |
+| 9 | Behind the goal | Motion toward the camera |
+| 10 | Lofted ball | Depth and height error |
+| 11 | Low light (longer exposure) | Motion blur |
+
+Then:
+
+- Rerun the best and worst conditions after sending the files through a messaging app and a social media upload, to measure the effect of re-encoding.
+- Test handheld and panning clips as a separate Estimated tier check.
+
+### Pass criteria
+
+A setup passes for a measurement type when at least 9 of 10 trials fall within ±3% of ground truth. Report ball speed, player speed and distance separately, with median and worst error.
+
+Ten trials is a screening sample. Before any public accuracy claim, repeat a passing setup with at least 30 new trials, on a second pitch, with a second person marking.
+
+| Result | Decision |
+| --- | --- |
+| Passes with a setup a youth coach can manage | Build the Measured tier with those capture rules |
+| Passes only with a demanding setup | Interview coaches on whether they will do it |
+| Only some measurement types pass | Claim ±3% for those types only |
+| Nothing passes | Drop the ±3% claim and reconsider the target |
+
+## 9. User Interviews (in parallel with testing)
+
+Interview 5 to 8 youth and amateur coaches. Ask about past behavior before showing any prototype.
+
+1. Tell me about the last time you reviewed game or practice video.
+2. Who filmed it, on what device, and from where?
+3. What did you do with what you learned?
+4. Where have you wanted a number, such as speed or distance? What would you have done with it?
+5. What setup would you accept before practice? Tripod, fixed position, marking points on screen?
+6. What do you use today, and what do you pay for it?
+7. How do you handle consent for filming and sharing footage of players?
+
+## 10. Open Items
+
+- [ ] Run the feasibility test.
+- [ ] Run coach interviews.
+- [ ] Decide whether MVP playback work starts alongside the test or waits for its results.
+- [ ] Analyze competitors.
+- [ ] Write the product requirements document.
+- [ ] Define clip and commentary features (item 9).
+- [ ] Get legal review on privacy and consent for minors.
+- [ ] Settle the detector licence (section 13).
+- [ ] Run the detector test (section 14).
+- [ ] Rename the project and the GitHub repository (`rgw3/gk`) from GoalKick to `SoccerCoach`: app name, Xcode project name, repository name and local folder (`soccer_coach`, renamed last with Xcode closed; then rebuild the environments under `tools/`). Decided December 26, 2026; not yet done. Step 1 of 7 (accept the Xcode license, which was blocking `git`) is complete.
+- [ ] Decide whether the 20 m, 1080p baseline stays, given the ball's size in pixels.
+- [ ] Bring the linked test plan document into line with section 8.
+- [ ] Decide between separate Android and web apps later and a shared framework now (see *Open questions*).
+
+### Open questions
+
+- **Android and web.** The existing screens are native Swift and will not produce an Android or web app. A shared framework may make precise frame stepping and high-frame-rate capture harder. Not decided.
+- **Detector.** Recommended, not decided: take an Apache 2.0 detector if it sizes the ball about as well as YOLO11n (section 14).
+- **App Store permission** for AGPL code, if YOLO11n is kept (section 13).
+- **Photos as an import source,** and the other GoalKick questions in Appendix A, have not been revisited for the new direction.
+
+## 11. Reusable Code from GoalKick
+
+The code is in this repository. The "verified on device" status comes from the GoalKick notes (August 2026) and has not been rechecked.
+
+| Asset | What it does | Relevant to | Limits |
+| --- | --- | --- | --- |
+| `GoalKick/ReviewView.swift` | Pause, frame step, 1/2, 1/4, 1/8 speeds, restart, scrub, loop, reverse, pinch zoom, yellow drawing | Features 1-4 | Drawings are not saved; one color, no undo |
+| Clip import (in `ReviewView.swift`, `ContentView.swift`) | File picker and share-sheet import | Feature 8 | Never tried on a device |
+| `GoalKick/Recorder.swift`, `RecordView.swift` | 1080p/240 and 4K/120 capture, ball size picker | Filming in the app | Camera distance and field of view are not saved with the clip |
+| `GoalKick/yolo11n.mlpackage` | Ball detector, Core ML | Features 5-7 | Licence (section 13). It has a "person" class that was never used for players |
+| `GoalKick/ANEComparison.swift` | Temporary harness; contains working output decoding | Features 5-7 | Needs duplicate suppression (NMS) added |
+| `tools/extract_frames.py` | Real frame timing, contact sheets, frame extraction | Feasibility test | |
+| `tools/detect_ball.py` | Ball tracking with camera-shake correction | Feature 5 | Mac only |
+| `tools/compute_metrics.py` | 3D reconstruction, speed, launch angle, drag fit | Feature 5 | Has the launch-time defect below |
+| `tools/synth_track.py` | Synthetic trajectories with known answers | Testing the math | |
+| `tools/validate.py` | Checks against paced distances and focal length | Feasibility test | |
+| `tools/compare_detectors.py` | Scores detectors against hand-marked balls (added December 26, 2026, not from GoalKick) | Section 14 | Not yet run; ball only |
+| `tools/frames/*-track.csv`, `tools/sessions/` | Saved ball tracks and ground truth | Rerunning the physics | |
+| `shot-list.txt` | Filming protocol | Feasibility test | Written for goal kicks |
+
+No tests have been written. `README.md` describes the GoalKick app.
+
+**Test footage:** the GoalKick clips were not at `~/Desktop/clips/` on December 26, 2026, and no `GoalKick-*.mov` was found near the top of Desktop, Movies or Downloads. Without them the saved tracks can rerun the physics, but detection cannot be rerun.
+
+## 12. Measured Findings from GoalKick
+
+Measured in August 2026 with a size 4 ball, one iPhone 17 Pro and `yolo11n`. Full details are in Appendix A.
+
+### Accuracy so far
+
+- Observed ball displacement matched paced landing distances within 3-10% on four clips. Distances were paced, not taped.
+- Speed was never checked against a reference. **±3% has not been demonstrated.**
+- Fitted gravity averaged 7.7 m/s² across nine clips against 9.81. The cause identified was a progressive under-read of ball diameter in flight (about 6-9% on one clip). Not fixed.
+- **Launch-time defect:** speed is reported a few frames after contact, not at launch. On a synthetic kick this put speed 0.74% low and carry 2.26% low. The gravity check cannot detect it. Not fixed.
+
+### Error behavior (synthetic tests)
+
+- Random diameter error is averaged away by fitting the range trend across frames. Consistent bias is not.
+- Filming off-square cost nothing with exact diameters, up to 45 degrees, but amplified diameter bias: with a 6% bias, gravity error was 3.9% at 15 degrees and 5.6% at 30 degrees.
+
+### Detector limits
+
+- **Ball size in pixels:** found at 20 px, not at 15 px. For a size 4 ball that is about 26 m at 4K and 13 m at 1080p.
+- **Motion blur:** not found when blur reached about 29% of the ball's width (tested with synthetic blur on a resting ball). At 30 m/s, keeping blur under 20% needs about 1/728 s exposure. A higher frame rate does not fix this.
+- **Other balls:** spare balls and nearby games caused the wrong ball to be tracked in nine of eleven clips. Choosing the largest ball, checked against the camera distance, fixed most cases.
+
+### Video sources and capture
+
+- Use each frame's timestamp, never the nominal frame rate.
+- A 240 fps clip saved to Photos came back retimed to 30 fps (seen once). A 4K/120 clip survived a Photos round trip. AirDrop sends video into Photos.
+- Scale from ball size needs the camera's focal length. An outside video has none, so it needs a known length in the scene, such as pitch markings or cones.
+- The 4K focal length was confirmed on one clip. The 1080p value was 5.1% off on one clip and is unresolved.
+- Turn video stabilization off at capture; it warps the picture.
+- 240 fps formats did not provide the camera intrinsic matrix (the scan code was not kept).
+
+### On-device performance
+
+- A 640 px crop at native resolution matched full-frame 4K accuracy. Downscaling the full frame to 1280 lost the ball mid-flight.
+- About 5.7 ms per inference on the GPU. The current export cannot use the Neural Engine.
+
+## 13. Licence and Legal Risk
+
+- **Detector licence:** Ultralytics releases YOLO11 code and trained models under AGPL-3.0 by default. Using them in a closed-source commercial app would likely need a paid Enterprise License; otherwise the whole project would have to be open-sourced under AGPL-3.0, or a different detector used. Checked by web search on December 26, 2026 ([Ultralytics licensing](https://www.ultralytics.com/license)); nothing found addressed mobile apps by name. Confirm with Ultralytics or a lawyer before shipping.
+- **A free app does not resolve it:** AGPL-3.0 obligations do not depend on price. A free app with a paid critique service still has to be open-sourced under AGPL-3.0, licensed from Ultralytics, or built on a different detector. Apache 2.0 candidates, not yet tested: YOLOX and RF-DETR (Nano to Large sizes only). The detector limits in section 12 would have to be measured again.
+- **Open sourcing and the App Store:** open sourcing satisfies AGPL-3.0's source requirement, but GPL-family terms have conflicted with App Store terms (VLC, licensed GPL, was [removed in 2011](https://www.engadget.com/2011-01-08-vlc-app-removed-from-app-store.html)). No AGPL-specific source was found. Before relying on AGPL code on iPhone or iPad, get written permission from Ultralytics or legal advice. Apache 2.0 detectors do not have this conflict.
+- **Paid critique service and minors:** paid adults would view and possibly comment on video of children. Plan parental consent, coach screening and no unsupervised private contact, with legal review before launch.
+- **Paid critique service and Apple:** in-app purchase, with Apple's commission, is expected to be required for recorded critiques. This has not been checked against the current App Store rules.
+- **Distribution:** GoalKick was signed with a free Apple account, which cannot use TestFlight or the App Store. A commercial release needs the paid Apple Developer Program.
+
+## 14. Detector Test Plan
+
+Added December 26, 2026. Not yet run.
+
+**Step 1 script:** `tools/compare_detectors.py`, written December 26, 2026, not yet executed. `mark` records the ball by hand; `run` scores all three detectors. It scores the ball only, not players. Setup is in `--help`; it uses its own environment, `tools/.venv-compare`.
+
+**Question:** which detector finds and sizes the ball and players well enough, and runs on iPad and iPhone, then Android and web?
+
+**Candidates:** YOLO11n (baseline), YOLOX-S, RF-DETR Nano.
+
+### Published figures
+
+From each project's own page, read December 26, 2026. None was measured on our footage.
+
+| | YOLO11n | YOLOX-Nano | YOLOX-Tiny | YOLOX-S | RF-DETR Nano |
+| --- | --- | --- | --- | --- | --- |
+| COCO AP50:95 | 39.5 | 25.8 | 32.8 | 40.5 | 48.4 |
+| Parameters (millions) | 2.6 | 0.91 | 5.06 | 9.0 | 30.5 |
+| Compute (billions) | 6.5 | 1.08 | 6.45 | 26.8 | not stated |
+| Input size (px) | 640 | 416 | 416 | 640 | 384 |
+| Licence | AGPL-3.0 or paid | Apache 2.0 | Apache 2.0 | Apache 2.0 | Apache 2.0 |
+
+Neither YOLOX's nor RF-DETR's page mentions official Core ML export. RF-DETR's class ids are the original COCO ids (ball 37, person 1), not YOLO's (ball 32, person 0). Its class name `RFDETRNano` and installation on Python 3.14 are unconfirmed.
+
+### Footage
+
+Film adults, which avoids consent issues with minors. Use size 4 and size 5 balls with taped distances, in 4K at 120 fps.
+
+| Clip | Setup | What it shows |
+| --- | --- | --- |
+| Resting ball | Distances giving about 60, 40, 30, 20, 15 and 12 px | Smallest ball found, sizing error |
+| Side-on ground kicks | Constant distance from the camera | Effect of motion blur |
+| Kicks moving away | Ball recedes from the camera | Whether sizing drifts in flight |
+| Low light | Repeat the side-on kicks near dusk | Blur limit |
+| Spare balls in shot | Extra balls nearer and farther | Wrong-ball errors |
+| Players | Standing and running, 10-40 m | Player boxing |
+
+### Steps
+
+Drop a detector when it fails a step.
+
+1. **Accuracy on the Mac:** run all three on the same frames, comparing against hand-marked ball edges.
+2. **iPad and iPhone:** convert to Core ML, check the boxes match the Mac, and time them on the oldest target device.
+3. **Web and Android:** run the survivors in a browser and on an Android phone, with the same box and speed checks.
+4. **Full pipeline:** measure ball speed on whole clips against timing gates.
+
+Steps 3 and 4 need an Android phone and timing gates. Steps 1 and 2 need neither.
+
+### Proposed pass marks
+
+These are starting values and can be changed before testing begins.
+
+| Measure | Pass |
+| --- | --- |
+| Ball found, at 20 px or larger in good light | At least 95% of frames |
+| Consistent sizing error | 2% or less |
+| Change in that error from 60 px to 20 px | 2 points or less |
+| Players found | At least 95% of frames |
+| Time per image on iPad or iPhone | 30 ms or less |
+| Converted model against Mac | Boxes within 0.5% |
+| Model size | 100 MB or less |
+
+### Choosing the winner
+
+Pick the best Apache 2.0 detector that passes. Choose YOLO11n instead only if it finds balls at least 20% smaller or has half the sizing error, and Ultralytics gives written App Store permission.
+
+## Related Documents
+
+- [Soccer analysis app: measurement feasibility test plan](https://claude.ai/artifact/H1bYtcz4WshomXcAMtKRXA). Not yet updated to match section 8.
+- [shot-list.txt](shot-list.txt): GoalKick filming protocol.
+- [README.md](README.md): describes GoalKick; frozen.
+- [project_notes_old.md](project_notes_old.md): original GoalKick notes. Their technical content is reproduced in Appendix A.
+
+## Next Steps
+
+1. Run the feasibility test (section 8).
+2. Run coach interviews alongside it (section 9).
+3. Run step 1 of the detector test (section 14), starting with the four saved crops to check the script.
+
+**Where we left off (December 26, 2026):** the detector comparison script was written and these notes were restructured. Nothing has been run.
+
+## Decision History
+
+Reasons are as stated at the time. Where none was given, the entry says so. Never delete entries.
+
+### Soccer analysis app (December 26, 2026)
+
+| Chosen | Passed over or changed | Reason |
+| --- | --- | --- |
+| Name the app, Xcode project, repository and local folder `SoccerCoach` (not yet done) | The GoalKick and `gk` names; "Soccer Coach" as the app name and `soccer_coach` as the repository name | Consistency |
+| Commercial soccer analysis app for youth and amateur coaches | Goalkeeper goal-kick measurement app (GoalKick) as the goal | None given |
+| iPhone and iPad first, then Android and web | iPhone and iPad only | It has to run on those platforms eventually |
+| App free to coaches, players and parents; paid coach critiques as a service | No business model stated beyond "commercial product" | None given |
+| Open sourcing acceptable | Not previously stated | Acceptable if it gets the best tool |
+| ±3% target with Measured and Estimated tiers | Not recorded | ±3% cannot be promised for arbitrary video |
+| Plan a three-detector test | Staying with YOLO11n untested; switching without a test. YOLOX-Nano and Tiny not included (their published scores are well below YOLO11n) | YOLO11n's licence; published scores do not show how well a detector sizes a small, fast ball |
+| Test plan gains a low-light condition (110 trials) | 10 conditions, 100 trials | Motion blur stopped detection in GoalKick tests |
+| 20 m, 1080p baseline kept for now | Changing it | Not yet decided |
+| One question per prompt, with pausing for discussion | Several questions in one prompt | Taken from the sample notes supplied for this restructure |
+| Code shown in chat only, with one-time exceptions | Editing Swift files under `GoalKick/` directly (the GoalKick rule) | None given; taken from the sample notes' rule |
+| Keep current state and decision history | Current state only, with reversed decisions removed | So the file has the same purpose as the sample and records everything |
+| Carry GoalKick's technical record into Appendix A | Leaving it only in `project_notes_old.md` | This file should be the source of truth |
+
+### GoalKick (August 2026)
+
+Full reasoning for each is in Appendix A.
+
+| Chosen | Passed over or abandoned | Reason |
+| --- | --- | --- |
+| Native Swift app | Web or cross-platform stack | Needed high-frame-rate capture, optics data, frame stepping and per-frame timestamps |
+| Swift 5 language mode | Swift 6 strict concurrency | Friction with video buffer types; revisit once tracking works |
+| Clips stored in the app's `Documents/Clips/` | Photos as the store | A 240 fps clip came back retimed |
+| Photos considered only as an import source (not built) | Photos for sync; restricting input to in-app recording | Imports copy the file; locking input narrows the app without protecting the hard part |
+| Pre-trained `yolo11n` | Vision's object tracker; training on own clips | A tracker needs seeding; ten clips would overfit |
+| Choose the largest ball, gated on camera distance | Choosing the most confident | Other footballs on the pitch were being tracked |
+| 640 px crops at native resolution | Downscaling the full frame | Downscaling lost the ball |
+| Float32 export on the GPU | Float16 re-export for the Neural Engine | Already fast enough; a re-export would change the box numerics |
+| Box diameter from the detector | Circle refinement with `HoughCircles` | Refinement inflated diameter about 45% |
+| Depth computed per frame | Assuming constant range | The assumption cancelled gravity's curvature |
+| Fit stops at the bounce | Fitting to the end of the track | Bounces collapsed the gravity estimate |
+| Free range fit (`--rest-anchor` off) | Anchoring range to the resting diameter | Anchoring made gravity worse |
+| Show both drag-free and drag flight models | Either one alone | The gap shows how much is assumption |
+| Ball size picked per clip (sizes 3, 4, 5) | A global setting; custom diameters | A setting does not describe an old clip; custom entry is slow |
+| Footage not backed up; per-frame tracks committed | Git, LFS or a sync for clips | Accepted risk |
+| Yellow drawing; a later picker of yellow, white, cyan, magenta | Green, blue, red | They vanish on grass, are weak in low light, or match cones |
+| `README.md` frozen until the project is finished | Piecemeal updates | The two documents drifted |
+
+## Appendix A: GoalKick Technical Record
+
+Copied from the August 2026 GoalKick notes so that nothing is lost. It is **history and evidence, not current direction**. Headings, next steps and words such as "decided" or "required" refer to GoalKick. The old working instructions are not repeated; they are folded into the sections at the top.
+
+Known changes since it was written:
+
+- The project goal is no longer a goalkeeper app.
+- The repository is at `/Users/rocket/Github/soccer_coach`, not `/Users/rocket/Github/gk`.
+- The test clips were not found at `~/Desktop/clips/`, so commands that need them will not run.
+- The recorded-only-current-state policy has been replaced by *Decision History*.
+
+### Project Goal
+
 The project goal is to create an iOS training app for goalkeepers. We will begin with one deliverable, but add more as we go. I want to iterate product improvements and features. But success is completing each deliverable as we go.
 
-### Deliverable 1
+#### Deliverable 1
 
 Build an iOS app that measures, from video captured by the device, a soccer ball's **velocity**, **launch angle**, and **theoretical carry distance / max height**.
 
@@ -90,7 +486,7 @@ The reason is not preference. Saving a 240 fps clip to Photos makes iOS classify
 
 For Deliverable 1, success is being able to review the video and get metrics.
 
-## Tech Stack
+### Tech Stack
 
 The app is built as a **native iOS app in Swift**. This is decided. The requirements in Deliverable 1 depend on platform capabilities that only native access provides: high-frame-rate capture (120–240 fps), camera optics data for scale calibration, frame-accurate playback stepping, and per-frame presentation timestamps. A web or cross-platform stack cannot meet them.
 
@@ -112,7 +508,7 @@ The app is built as a **native iOS app in Swift**. This is decided. The requirem
 - **Intrinsic matrix** — delivered per frame, gives true focal length under current focus plus the optical center. Better, but unavailable at 240 fps on the iPhone, and delivered only to a live capture session rather than stored in the recorded file.
 - **Field of view** — `AVCaptureDevice.Format.videoFieldOfView` is published for every format, including the 240 fps ones. Focal length follows as `fx = (imageWidth / 2) / tan(fieldOfView / 2)`. Nominal rather than measured, but a goal kick is filmed at 20–40 m where the lens is effectively at infinity focus, so the nominal value is accurate.
 
-### Porting risks — audited 2026-08-24
+#### Porting risks — audited 2026-08-24
 
 **Everything in Deliverable 1 must run in Swift on an iPhone or iPad.** The Mac pipeline is a spike, so what matters is not whether it works but whether it survives the move. Audited against the code as it actually stands:
 
@@ -159,7 +555,7 @@ Relative blur is `v · exposure / D` and does not depend on the format. At 30 m/
 
 **On Swift 6:** the decision to stay in Swift 5 mode stands, and was reconsidered deliberately after capture was working rather than allowed to lapse. Strict concurrency turns data-race issues into hard compile errors, and the next phase — passing `CMSampleBuffer` and `CVPixelBuffer` to Vision — is the worst area for that friction, since neither type is `Sendable` and the annotations are Apple's to fix, not ours. `SWIFT_VERSION` is a single build setting, so migrating later costs the same work on a more settled design. Revisit once tracking works.
 
-## Measurement Approach
+### Measurement Approach
 
 **Only launch conditions are measured. Everything else is computed.**
 
@@ -215,9 +611,9 @@ None of the filming guardrails is built. The app offers no framing guidance and 
 - **Camera-shake compensation ports cleanly.** Frame-to-frame registration against the background has native equivalents in `VNTranslationalImageRegistrationRequest` and `VNHomographicImageRegistrationRequest`, so this technique survives the move to the app with no third-party dependency. It complements the decision to disable hardware video stabilisation at capture: the camera's own stabiliser applies a *non-rigid* warp that corrupts geometry, while a *rigid* registration applied in analysis removes shake without distorting. Off in the camera, corrected in software.
 - **Diameter refinement was dropped rather than ported.** An earlier spike refined ball diameter with OpenCV's `HoughCircles`, which has no Apple equivalent. Measured against real footage it inflated diameter by ~45% while the raw detector box held steady to a few pixels, so it was removed. Nothing in the current pipeline depends on an OpenCV routine without a Vision or Accelerate counterpart.
 
-## Current State
+### Current State
 
-### What does NOT exist yet
+#### What does NOT exist yet
 
 **There is no measurement pipeline in the app.** Detection, tracking and metrics exist only as Python on the Mac (see *Analysis pipeline*). The iOS app captures, stores and reviews; it measures nothing.
 
@@ -237,7 +633,7 @@ None of the filming guardrails is built. The app offers no framing guidance and 
 
 **What is still missing is validation of the *detector*.** Everything above tests the physics on synthetic detections. Nothing tests whether the detector's boxes are right on real pixels, which is where the outstanding defect of 3.1 lives.
 
-### What is done
+#### What is done
 
 Each of these is verified on hardware, not merely written. Details are in the sections below.
 
@@ -260,7 +656,7 @@ Each of these is verified on hardware, not merely written. Details are in the se
 | **Runtime verified on device** | 2026-08-24, iPhone 17 Pro. The device reproduces the Mac's diameters to two decimals on all four frozen crops, and box coordinates are identical across every compute unit. The export is Float32 and therefore **cannot reach the Neural Engine at all** — the GPU is what runs, at 5.68 ms per 640 px inference. See punch list item 1.1. |
 | **Crop architecture proven** | A 640 px crop at native resolution matches full-frame 3840 accuracy at 1/36th the compute. This resolves the largest porting risk and is what gets ported. |
 
-### Where README.md disagrees with this file
+#### Where README.md disagrees with this file
 
 Audited 2026-08-24. `README.md` is a public-facing overview and **this file is authoritative** where the two differ, but a reader may well meet the README first and take it at face value. These are the places it is currently behind, recorded here rather than fixed there — a deliberate decision, not an oversight.
 
@@ -275,7 +671,7 @@ Audited 2026-08-24. `README.md` is a public-facing overview and **this file is a
 
 **None of this makes the README wrong**, only incomplete and more confident than the evidence in places. **Do not bring it into line** — `README.md` is frozen until the project is finished, per *LLM Start Here*, and this catalogue is what its eventual rewrite will be built from. Keep adding to the table as further gaps appear; until the rewrite, treat any figure the README gives as needing confirmation here.
 
-### What rests on evidence the repository no longer holds
+#### What rests on evidence the repository no longer holds
 
 Audited 2026-08-24. These claims are believed true and were measured at the time, but **nothing committed can check them**, so they should be treated as testimony rather than data. Listed because a document claiming to be a source of truth should say which of its statements it cannot support.
 
@@ -296,7 +692,7 @@ Audited 2026-08-24. These claims are believed true and were measured at the time
 
 Neither is worth re-testing now. Both are worth knowing are single points of evidence if either decision is ever revisited.
 
-### Environment
+#### Environment
 
 - **Mac:** macOS 26, Xcode 26 from the Mac App Store, iOS 26 platform installed, command line tools pointed at Xcode.
 - **Test devices:** two, with different jobs.
@@ -306,7 +702,7 @@ Neither is worth re-testing now. Both are worth knowing are single points of evi
 
 Build, sign, install, and launch are confirmed working on both devices. Getting code onto hardware is a solved problem. Note the 7-day Personal Team expiry now applies to two devices rather than one.
 
-### Project
+#### Project
 
 - **Location:** `/Users/rocket/Github/gk/GoalKick/`
 - **Bundle identifier:** `com.rocket.GoalKick`
@@ -333,7 +729,7 @@ Build, sign, install, and launch are confirmed working on both devices. Getting 
 
 **App icon:** a placeholder in `Assets.xcassets/AppIcon.appiconset/`, cropped from an illustration to the ball. Only the Any Appearance slot is filled; iOS derives dark and tinted. To be revisited.
 
-### Analysis pipeline (Mac-side, Python)
+#### Analysis pipeline (Mac-side, Python)
 
 Measurement is being developed in Python on the Mac before anything is ported to Swift. The reason is deliberate: the feasibility question — can the ball be found at all — is separable from learning Swift, and iterating on the Mac takes seconds where a device rebuild takes a minute and expires after 7 days.
 
@@ -418,7 +814,7 @@ The split is not tidiness. coremltools converts from TorchScript and is pinned t
 
 **Clips reach the Mac over the cable, not AirDrop.** Finder → the iPhone under *Locations* → the **Files** tab → *GoalKick → Clips* → drag out. This is byte-for-byte and needs no device discovery; AirDrop failed to find the Mac in practice.
 
-### Camera capability, measured on the iPhone
+#### Camera capability, measured on the iPhone
 
 > ⚠️ **This section is UNVERIFIED from the repository.** The scan was run on hardware during the capture spike and **the code that produced it no longer exists** — it was exploratory and was not kept. Nothing here can be re-derived from anything committed. The format count, the per-format intrinsics support, and every row of the table below rest entirely on that one session.
 >
@@ -462,7 +858,7 @@ Formats that look duplicated when listed by dimensions and frame rate alone are 
 
 Note that a format *supporting* 240 fps is not the same as a session *running* at 240 fps. That requires setting `activeVideoMinFrameDuration` explicitly.
 
-### Capture
+#### Capture
 
 Both configurations record and read back correctly, verified from the finished files rather than from what the camera was asked for:
 
@@ -485,7 +881,7 @@ Frame counts corroborate the rates in both cases, so the format survives recordi
 
 **Concurrency.** Capture state (`session`, `movieOutput`, `device`, `activeConfig`) is confined to `sessionQueue` and marked `nonisolated(unsafe)`; published UI state is main-actor and written only through the `set(...)` helpers. `Recorder` is `@unchecked Sendable` — a promise backed by that queue confinement rather than a compiler-checked guarantee. This replaced a real data race where the capture path read main-actor state from a background queue.
 
-### Storage
+#### Storage
 
 **The app owns its clips outright.** Recordings are written directly to `Documents/Clips/`, managed by `ClipStore`. **Nothing is written to Photos.** The review screen reads only from that directory.
 
@@ -501,7 +897,7 @@ The app also declares `CFBundleDocumentTypes` for movies, so it appears in a sha
 
 **The app declares no Photos usage descriptions.** `NSPhotoLibraryAddUsageDescription` was removed once Photos was abandoned — it was unreachable, and its text claimed the app saved kicks to Photos, which is the opposite of what the app does. If Photos export is ever brought back into scope, the key comes back with it.
 
-### Getting clips off the device
+#### Getting clips off the device
 
 **The app opts into file sharing, so `Documents/` is visible in the Files app** under *On My iPhone → GoalKick*, with `Clips` inside it. This is the supported way to move a recording to another device or to the Mac.
 
@@ -528,7 +924,7 @@ plutil -extract UIFileSharingEnabled raw "$(find ~/Library/Developer/Xcode/Deriv
 
 An app's Documents folder only appears in Files once it is non-empty, so at least one clip must exist before the folder shows up.
 
-### Review
+#### Review
 
 All verified on the device:
 
@@ -566,13 +962,13 @@ Coalesced touches are read on every move. Apple Pencil reports far faster than t
 
 Playback work can be validated in the iOS Simulator; capture work cannot, because the Simulator has no camera and exposes no real capture formats.
 
-### Standing constraints from the free-tier account
+#### Standing constraints from the free-tier account
 
 - Builds signed under a Personal Team **stop launching after 7 days** and must be re-run from Xcode. Expected behavior, not a bug.
 - TestFlight and App Store distribution are unavailable without the paid program ($99/year).
 - A Personal Team is capped at **10 App IDs per 7-day period**, so bundle identifiers should be chosen deliberately rather than by trial and error.
 
-## Next Steps
+### Next Steps
 
 Completed work is recorded under *Current State → What is done*. This section holds only what has not been done.
 
@@ -582,7 +978,7 @@ Steps 3 and 4 are written and running on the Mac. What follows is what remains.
 
 The ordering principle is: prove that the Mac's findings survive the move to the device before building on them, get a known answer to debug against before diagnosing anything, fix the physics before porting it, and put the numbers in front of a coach last.
 
-### Before starting anything
+#### Before starting anything
 
 **Check the prerequisites.** The eleven clips must be at `~/Desktop/clips/`, and both virtual environments must exist — `tools/.venv` from `tools/requirements.txt`, and `tools/.venv-export` from `tools/requirements-export.txt`. Both are gitignored and neither survives a fresh clone. Each requirements file carries its own build instructions.
 
@@ -605,7 +1001,7 @@ for c in tools/frames/*-track.csv; do case "$c" in *1080p240*) W=1920; H=1080;; 
 
 **Check implied range before believing any metric.** If a clip reports the ball 20–31 m away when the camera stood at 9.1 m, it has locked onto someone else's football — see *Analysis pipeline*.
 
-### 1 — Settle whether the Mac's findings transfer at all — **DONE 2026-08-24**
+#### 1 — Settle whether the Mac's findings transfer at all — **DONE 2026-08-24**
 
 **Outcome: the Mac's findings transfer intact, and the Neural Engine is not part of the picture.** The device reproduces the Mac's diameters to two decimals on all four frozen crops; box coordinates are identical across every compute unit Core ML can use; the export is Float32 and therefore cannot reach the ANE at all. Section 3 may rely on Mac-side measurements without qualification.
 
@@ -690,7 +1086,7 @@ The 1.7 s first prediction is one-time warm-up and must not be mistaken for thro
 
 ⚠️ **The frozen crops are gitignored.** `tools/frames/*` is excluded except `*-track.csv`, so `ane-inputs/` is not committed, while the clips it derives from are a single un-backed-up copy on the Desktop. If both are lost, 1.1 stops being reproducible — the same failure the per-frame tracks were committed to prevent. Not yet decided either way.
 
-### 2 — Get a known answer to debug against
+#### 2 — Get a known answer to debug against
 
 **2.1 Build the synthetic validation harness.** *(was Step 5)* **Built 2026-08-24 as `tools/synth_track.py`.** It generates a ballistic trajectory with chosen parameters, projects it through the pinhole model — the exact inverse of `reconstruct()` — and writes a CSV in `detect_ball.py`'s format, which `compute_metrics.py` then reads **completely unmodified**. Nothing is imported into the tool under test and the tool under test knows nothing about the harness, so this exercises the shipping code path rather than a private copy of the physics. `generate` writes the CSV; `check` also drives `find_contact`, `find_landing`, `reconstruct` and `fit_launch` over it and prints truth against recovered.
 
@@ -1009,7 +1405,7 @@ A window starting just after contact sees blur *decreasing* and recession *incre
 
 **All three are in `shot-list.txt`**, added 2026-08-24. Its calibration section now runs A to J with a kit list, and carries a *What ruins this shot* block — because every failure mode here produces footage that looks perfectly fine and is quietly useless. It also states that the ball does not need measuring and why, so nobody re-opens that question in a field.
 
-### 3 — Fix the physics
+#### 3 — Fix the physics
 
 **3.1 Correct the progressive under-read in the detector's flight diameters.** *(was Step 5)* Fitted gravity averages 7.7 across nine clips, or 8.3 across the seven not flagged suspect, rather than 9.81, and this is the cause — see *The gravity discrepancy*. It can be corrected on either side of the export since the boxes match to 0.00%, subject to 1.1.
 
@@ -1035,7 +1431,7 @@ The fix is to evaluate the fitted trajectory at the separation instant, recoveri
 
 The cause is that the session was filmed to measure kicks and then used to validate the pipeline, which want opposite framing — see *Measurement Approach*. `shot-list.txt` item 14 now requires the landing in shot for validation footage.
 
-### 4 — Port to the device
+#### 4 — Port to the device
 
 *(was Step 7)* Export the detector to Core ML, drive it through `VNCoreMLRequest`, replace OpenCV registration with the Vision equivalents, and reimplement the trajectory fit in Swift.
 
@@ -1055,13 +1451,13 @@ The cause is that the session was filmed to measure kicks and then used to valid
 
 **4.3 Port the maths.** Last of the port work because it is the lowest risk — `compute_metrics.py` is pure numpy and every call has an Accelerate equivalent — and because it should be ported after the physics above is corrected, not before.
 
-### 5 — Feed the pipeline what it needs at capture
+#### 5 — Feed the pipeline what it needs at capture
 
 **5.1 Write the true `videoFieldOfView` into each clip at capture**, so the app stops assuming `fx` the way the Mac pipeline hardcodes 1260 or 2520 — see *Porting risks*.
 
 **5.2 Add a camera distance control to the Record screen.** *(was Step 7.6)* The acquisition gate needs the distance the coach paced out, captured per clip beside the ball size for the same reason — it describes the clip, not the app.
 
-### 6 — Make the output usable
+#### 6 — Make the output usable
 
 **6.1 Surface the quality signals** — off-square angle, camera drift, fitted gravity. *(was Step 8)* Coaches cannot pass flags, so a bad clip must explain itself. The check is cheap and concrete: the ball's diameter trend across the flight measures how far off perpendicular the shot was, and background registration already measures camera movement. Both numbers exist in the Mac pipeline; nothing surfaces them to the coach. Framing guidance before the kick belongs here too.
 
@@ -1076,7 +1472,7 @@ The cause is that the session was filmed to measure kicks and then used to valid
 
 **6.2 Build the results screen.** *(was Step 9)* Nothing in the app displays a metric. Whatever it shows must label carry and apex as theoretical, and should present the quality signals from 6.1 rather than a bare number as though it were certain.
 
-### Off the critical path — hardware checks not blocking the above
+#### Off the critical path — hardware checks not blocking the above
 
 These were Step 6 and Step 6b. They are quick, they are worth doing at the next opportunity, and nothing in sections 1–6 waits on them.
 
@@ -1084,7 +1480,7 @@ These were Step 6 and Step 6b. They are quick, they are worth doing at the next 
 - **Import and share in the clip browser.** Built in response to the AirDrop trouble and never exercised. Import a `.mov` from Files, and share one out.
 - **Measure what Photos does to 240 fps.** *(was Step 6b)* Run a 1080p/240 clip through Photos by the same route the 4K/120 clip survived, and probe it. The store question no longer depends on this — `Documents/Clips/` stays on its own merits, for the reasons under *Should Photos be reconsidered as the store?*. The reason has changed: it tells us what an **import probe** will encounter when a coach brings in a clip that has passed through Photos. That probe has to exist anyway for external footage, and this is the case it most needs to catch.
 
-### Why the order changed, kept because the reasoning still applies
+#### Why the order changed, kept because the reasoning still applies
 
 **Porting was moved ahead of the remaining accuracy work on 2026-08-24, on a premise the export has since disproven.** The worry was that the bias belongs to the PyTorch model's boxes and that Core ML export would change them, so measuring it first would mean measuring it twice. Measured 2026-08-24, the export reproduces the boxes to **0.00%** — so the bias would have transferred and the reordering was not necessary for that reason.
 
@@ -1092,7 +1488,7 @@ It was worth doing anyway, and by some distance. Exporting first is what surface
 
 That history is why section 1 sat at the top: the one thing the export had not proven was the runtime, and the same class of mistake — building on numerics that turn out to differ — is what the device comparison foreclosed. **It has since been run and the runtime is proven**, so section 1 is closed and section 2 is the live work. The reordering paid for itself twice: once by surfacing the crop architecture, and again by revealing that the ANE this project planned around is not reachable at all.
 
-### Optional, not scheduled
+#### Optional, not scheduled
 
 Both clip-transfer refinements once listed here — a `ShareLink` in the clip browser, and `CFBundleDocumentTypes` plus `onOpenURL` — **have been built**, along with an Import button that was not anticipated. They moved out of this section the moment the Files detour became irritating in real use, which is what this section said should trigger them. See *Getting clips off the device*.
 
@@ -1129,7 +1525,7 @@ That status line is a correctness feature, not tidiness. A clip whose ball size 
 
 Most of the pipeline is kick-agnostic — it measures a ball's launch conditions and does not care what produced them. What changes per kick type is the filming guardrail, the expected speed and angle ranges, and therefore the sanity checks. One case does not fit the model at all: **a ground pass may have no ballistic phase**, so carry and apex are meaningless for it and a rolling ball needs different physics entirely.
 
-## Open Questions
+### Open Questions
 
 **Which capture configuration gives better metric accuracy: 1080p at 240 fps, or 4K at 120 fps?**
 
@@ -1466,4 +1862,3 @@ Worth noting how that was possible: the 2026-08-21 footage no longer exists, but
 
 Keep `shot-list.txt` and this section in step as the protocol changes.
 
-## End of Document
