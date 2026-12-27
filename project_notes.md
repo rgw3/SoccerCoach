@@ -57,7 +57,7 @@ A commercial app that analyzes soccer video from any source available on the dev
 
 ## Current Status
 
-- The rename to `SoccerCoach` was made in the files on December 26, 2026 under a one-time exception to the chat-only rule. It builds and opens on the iPhone; features have not been retested. It has not been committed.
+- The rename to `SoccerCoach` was made in the files on December 26, 2026 under a one-time exception to the chat-only rule. It builds and opens on the iPhone; features have not been retested. It is committed and pushed.
 - The GitHub repository `rgw3/SoccerCoach` is **public** (checked December 26, 2026), including these notes, the code and the bundled detector. Keeping it public is decided.
 - The direction is a commercial soccer analysis app. The earlier goalkeeper app is no longer the goal; its code and findings are being reused.
 - A measurement feasibility test plan (section 8) and a detector test plan (section 14) are written. Neither has been run.
@@ -242,7 +242,8 @@ Interview 5 to 8 youth and amateur coaches. Ask about past behavior before showi
 - [ ] Get legal review on privacy and consent for minors.
 - [ ] Settle the detector licence (section 13).
 - [ ] Run the detector test (section 14).
-- [ ] Rename to `SoccerCoach`: GitHub repository, Xcode project, targets, folders, code, text and bundle identifiers (`com.rocket.SoccerCoach`) are renamed. Built and opened on the iPhone on December 26, 2026 (signing needed the Apple ID added to Xcode, then trusted on the phone). Remaining: commit and push, then rename the local folder `soccer_coach` (Xcode closed) and rebuild the environments under `tools/`. The clip metadata keys `com.rocket.GoalKick.ballSize` and `.ballDiameterMillimetres` keep their old spelling so existing clips still read. Clips stored inside the old GoalKick app stay there.
+- [x] Rename to `SoccerCoach` (December 26, 2026): GitHub repository, Xcode project, targets, folders, code, text, bundle identifiers (`com.rocket.SoccerCoach`) and local folder (`/Users/rocket/Github/SoccerCoach`). The clip metadata keys `com.rocket.GoalKick.ballSize` and `.ballDiameterMillimetres` keep their old spelling so existing clips still read. Clips stored inside the old GoalKick app stay there.
+- [ ] Rebuild `tools/.venv` and `tools/.venv-export`; their `pip` scripts point at an old path.
 - [ ] Decide whether the 20 m, 1080p baseline stays, given the ball's size in pixels.
 - [ ] Bring the linked test plan document into line with section 8.
 - [ ] Decide between separate Android and web apps later and a shared framework now (see *Open questions*).
@@ -412,7 +413,7 @@ Reasons are as stated at the time. Where none was given, the entry says so. Neve
 
 | Chosen | Passed over or changed | Reason |
 | --- | --- | --- |
-| Name the app, Xcode project, repository and local folder `SoccerCoach` (not yet done) | The GoalKick and `gk` names; "Soccer Coach" as the app name and `soccer_coach` as the repository name | Consistency |
+| Name the app, Xcode project, repository and local folder `SoccerCoach` (done December 26, 2026) | The GoalKick and `gk` names; "Soccer Coach" as the app name and `soccer_coach` as the repository name | Consistency |
 | One-time exception: Claude made the remaining rename changes | Doing the rest of the rename by hand in Xcode | Requested by me; the chat-only rule still applies afterwards |
 | Bundle identifier `com.rocket.SoccerCoach` | Keeping `com.rocket.GoalKick` so stored clips stay with the app | Chosen with the full rename |
 | Keep the GitHub repository public | Making it private | None given. Its visibility had been recorded as private; it was found to be public |
@@ -461,7 +462,7 @@ Known changes since it was written:
 
 - The app, project, folders and bundle identifier are now `SoccerCoach`; paths below that start `GoalKick/` are now under `SoccerCoach/`.
 - The project goal is no longer a goalkeeper app.
-- The repository is at `/Users/rocket/Github/soccer_coach`, not `/Users/rocket/Github/gk`. On GitHub it is `rgw3/SoccerCoach`, and on December 26, 2026 it was **public**, not private as recorded below.
+- The repository is at `/Users/rocket/Github/SoccerCoach`, not `/Users/rocket/Github/gk`. On GitHub it is `rgw3/SoccerCoach`, and on December 26, 2026 it was **public**, not private as recorded below.
 - The test clips were not found at `~/Desktop/clips/`, so commands that need them will not run.
 - The recorded-only-current-state policy has been replaced by *Decision History*.
 
