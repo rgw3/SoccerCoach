@@ -57,12 +57,13 @@ A commercial app that analyzes soccer video from any source available on the dev
 
 ## Current Status
 
+- The GitHub repository `rgw3/SoccerCoach` is **public** (checked December 26, 2026), including these notes, the code and the bundled detector. Keeping it public is decided.
 - The direction is a commercial soccer analysis app. The earlier goalkeeper app is no longer the goal; its code and findings are being reused.
 - A measurement feasibility test plan (section 8) and a detector test plan (section 14) are written. Neither has been run.
 - Much of the MVP playback exists in the GoalKick code (section 11).
 - `tools/compare_detectors.py` is written and has not been executed.
 - No coach interviews, competitor analysis, requirements document or legal review yet.
-- The December 26, 2026 notes and comparison script are committed locally as the pre-rename checkpoint, not yet pushed.
+- The December 26, 2026 notes and comparison script were committed and pushed as the pre-rename checkpoint.
 
 ## 2. Decisions
 
@@ -240,7 +241,7 @@ Interview 5 to 8 youth and amateur coaches. Ask about past behavior before showi
 - [ ] Get legal review on privacy and consent for minors.
 - [ ] Settle the detector licence (section 13).
 - [ ] Run the detector test (section 14).
-- [ ] Rename the project and the GitHub repository (`rgw3/gk`) from GoalKick to `SoccerCoach`: app name, Xcode project name, repository name and local folder (`soccer_coach`, renamed last with Xcode closed; then rebuild the environments under `tools/`). Decided December 26, 2026; not yet done. Step 1 (accept the Xcode license, which was blocking `git`) of 7 is complete. Step 2: the checkpoint is committed locally; the push has not reached GitHub yet.
+- [ ] Rename the project and the GitHub repository (formerly `rgw3/gk`) from GoalKick to `SoccerCoach`: app name, Xcode project name, repository name and local folder (`soccer_coach`, renamed last with Xcode closed; then rebuild the environments under `tools/`). Decided December 26, 2026; not yet done. Steps 1 (accept the Xcode license, which was blocking `git`), 2 (checkpoint commit and push) and 3 (repository renamed to `rgw3/SoccerCoach`, remote updated) of 7 are complete. Push with GitHub Desktop; `git push` in Terminal failed authentication.
 - [ ] Decide whether the 20 m, 1080p baseline stays, given the ball's size in pixels.
 - [ ] Bring the linked test plan document into line with section 8.
 - [ ] Decide between separate Android and web apps later and a shared framework now (see *Open questions*).
@@ -411,6 +412,7 @@ Reasons are as stated at the time. Where none was given, the entry says so. Neve
 | Chosen | Passed over or changed | Reason |
 | --- | --- | --- |
 | Name the app, Xcode project, repository and local folder `SoccerCoach` (not yet done) | The GoalKick and `gk` names; "Soccer Coach" as the app name and `soccer_coach` as the repository name | Consistency |
+| Keep the GitHub repository public | Making it private | None given. Its visibility had been recorded as private; it was found to be public |
 | Commercial soccer analysis app for youth and amateur coaches | Goalkeeper goal-kick measurement app (GoalKick) as the goal | None given |
 | iPhone and iPad first, then Android and web | iPhone and iPad only | It has to run on those platforms eventually |
 | App free to coaches, players and parents; paid coach critiques as a service | No business model stated beyond "commercial product" | None given |
@@ -455,7 +457,7 @@ Copied from the August 2026 GoalKick notes so that nothing is lost. It is **hist
 Known changes since it was written:
 
 - The project goal is no longer a goalkeeper app.
-- The repository is at `/Users/rocket/Github/soccer_coach`, not `/Users/rocket/Github/gk`.
+- The repository is at `/Users/rocket/Github/soccer_coach`, not `/Users/rocket/Github/gk`. On GitHub it is `rgw3/SoccerCoach`, and on December 26, 2026 it was **public**, not private as recorded below.
 - The test clips were not found at `~/Desktop/clips/`, so commands that need them will not run.
 - The recorded-only-current-state policy has been replaced by *Decision History*.
 
