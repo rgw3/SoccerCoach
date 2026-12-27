@@ -62,7 +62,7 @@ A commercial app that analyzes soccer video from any source available on the dev
 - Much of the MVP playback exists in the GoalKick code (section 11).
 - `tools/compare_detectors.py` is written and has not been executed.
 - No coach interviews, competitor analysis, requirements document or legal review yet.
-- Nothing from December 26, 2026 is committed to git.
+- The December 26, 2026 notes and comparison script are committed locally as the pre-rename checkpoint, not yet pushed.
 
 ## 2. Decisions
 
@@ -240,7 +240,7 @@ Interview 5 to 8 youth and amateur coaches. Ask about past behavior before showi
 - [ ] Get legal review on privacy and consent for minors.
 - [ ] Settle the detector licence (section 13).
 - [ ] Run the detector test (section 14).
-- [ ] Rename the project and the GitHub repository (`rgw3/gk`) from GoalKick to `SoccerCoach`: app name, Xcode project name, repository name and local folder (`soccer_coach`, renamed last with Xcode closed; then rebuild the environments under `tools/`). Decided December 26, 2026; not yet done. Step 1 of 7 (accept the Xcode license, which was blocking `git`) is complete.
+- [ ] Rename the project and the GitHub repository (`rgw3/gk`) from GoalKick to `SoccerCoach`: app name, Xcode project name, repository name and local folder (`soccer_coach`, renamed last with Xcode closed; then rebuild the environments under `tools/`). Decided December 26, 2026; not yet done. Step 1 (accept the Xcode license, which was blocking `git`) of 7 is complete. Step 2: the checkpoint is committed locally; the push has not reached GitHub yet.
 - [ ] Decide whether the 20 m, 1080p baseline stays, given the ball's size in pixels.
 - [ ] Bring the linked test plan document into line with section 8.
 - [ ] Decide between separate Android and web apps later and a shared framework now (see *Open questions*).
